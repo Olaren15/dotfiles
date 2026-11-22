@@ -143,6 +143,10 @@ binds {
         spawn "sh" "-c" "niri msg action power-off-monitors && niri msg action spawn -- swaylock -f -c 000000";
     }
 
+    Super+Period {
+        spawn "~/.local/bin/waymoji"
+    }
+
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
     XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
