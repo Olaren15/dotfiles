@@ -65,6 +65,7 @@ spawn-at-startup "firefox-esr"
 spawn-at-startup "gammastep"
 spawn-at-startup "sh" "-c" "swayidle -w timeout 300 'swaylock -f -c 000000' timeout 600 'niri msg action power-off-monitors' before-sleep 'swaylock -f -c 000000'"
 spawn-at-startup "dunst"
+spawn-at-startup "sh" "-c" "niri-wallpaper --path ~/.local/share/wallpapers/rain-green-girl.png"
 
 hotkey-overlay {
     skip-at-startup
@@ -134,6 +135,11 @@ window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
 
     block-out-from "screen-capture"
+}
+
+layer-rule {
+    match namespace="wallpaper"
+    place-within-backdrop true
 }
 
 binds {
