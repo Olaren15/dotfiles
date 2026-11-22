@@ -1,6 +1,6 @@
 * {
   font-family: "firacode";
-  color: #ebdbb2
+  color: #ebdbb2;
 }
 
 window#waybar {
@@ -14,10 +14,27 @@ window#waybar {
 
 #workspaces button {
   border-radius: 0px;
+  border: 2px solid transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#workspaces button.active {
+  border: 2px solid #98971a;
 }
 
 #workspaces button.focused {
   background-color: #98971a;
+}
+
+#workspaces button:hover {
+  background: #fbf1c7;
+  box-shadow: none;
+}
+
+#workspaces button:hover label {
+  color: #3c3836;
 }
 
 #clock {
