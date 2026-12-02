@@ -2,6 +2,7 @@ input {
     keyboard {
         xkb {
             layout "ca"
+            options "caps:escape"
         }
         numlock
     }
@@ -25,16 +26,16 @@ input {
     focus-follows-mouse max-scroll-amount="0%"
 }
 
-output "DP-1" {
-    mode "3440x1440@160"
-    variable-refresh-rate
-    focus-at-startup
-    position x=2560 y=0
+output "eDP-1" {
+    mode "1920x1080@60"
+    position x=0 y=0
+    scale 1.0
 }
 
-output "HDMI-A-1" {
-    mode "2560x1440@60"
-    position x=0 y=0
+output "LG Electronics LG ULTRAGEAR 104NTAB97464" {
+    mode "3440x1440"
+    // position x=1920 y=0
+    scale 1.0
 }
 
 layout {
@@ -80,19 +81,15 @@ animations {
 }
 
 workspace "󰈹" {
-    open-on-output "DP-1"
 }
 
 workspace "" {
-    open-on-output "DP-1"
 }
 
 workspace "" {
-    open-on-output "HDMI-A-1"
 }
 
 workspace "󰝚" {
-    open-on-output "HDMI-A-1"
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
