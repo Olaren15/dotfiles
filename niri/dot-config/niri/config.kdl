@@ -2,6 +2,7 @@ input {
     keyboard {
         xkb {
             layout "ca"
+            options "caps:escape"
         }
         numlock
     }
@@ -91,9 +92,6 @@ workspace "" {
     open-on-output "HDMI-A-1"
 }
 
-workspace "󰝚" {
-    open-on-output "HDMI-A-1"
-}
 
 // Open the Firefox picture-in-picture player as floating by default.
 window-rule {
@@ -102,7 +100,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="firefox-esr"
+    match app-id="firefox*"
 
     open-on-workspace "󰈹"
     open-maximized true
@@ -123,12 +121,6 @@ window-rule {
     match app-id="eu.betterbird.Betterbird"
 
     open-on-workspace ""
-}
-
-window-rule {
-    match app-id="Spotify"
-
-    open-on-workspace "󰝚"
 }
 
 window-rule {
