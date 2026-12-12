@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Source - https://stackoverflow.com/a/79327865
-# Posted by JonasVautherin, modified by community. See post 'Timeline' for change history
-# Retrieved 2026-03-04, License - CC BY-SA 4.0
+keys=(
+  # yubikey-5c-nfc
+  "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBJAja2xViH859r0Z7M2uLJJM+EbsF9vxjtaRBCiwIZ6q5bPpi/gMvG2RPlq6cQs3RnEW0dnky0fAICNkNHSNTGxcMXVKstFXSWrv5A9oTPAGmJHRv7Iu8f6ddYrotQOuuQ=="
+  # yubikey-5-nfc
+  "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBN9CzvYRg4yzKKo027HHTSm6fvUPN1eE/vnIM6k7r5Ln4XNQ9rGEsb9Cu4hm7bOM1qRJOh0L9hyP6p0GJZ+TaBUaGj5P9OfBJ+XDXU2PsXPCLFzm6C1daU1M/oe8rPhAYQ=="
+)
 
-for serial in `ykman list -s`; do
-  if [ "$serial" == "24444419" ]; then
-    echo "key::sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGQFHk8VfqRxdJmxtO/qYrDb2FL+yU668K1VOj66gFXOAAAABHNzaDo= yubikey-5-nfc"
-    exit 0
-  elif [ "$serial" == "37105922" ]; then
-    echo "key::sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAILUM9WYJNEKbaZiSC4e2Z8zow/ilQYvste/q9MTIj2rpAAAABHNzaDo= yubikey-5c-nfc"
+loaded_keys=$(ssh-add -L)
+for key in "${keys[@]}"; do
+  if grep -qF "$key" <<<"$loaded_keys"; then
+    echo "key::$key"
     exit 0
   fi
 done
 
-echo "error: couldn't find available Yubikey!" 1>&2
+echo "error: no known key in ssh-agent" >&2
 exit 1
-
