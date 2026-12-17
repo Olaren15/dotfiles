@@ -1,27 +1,23 @@
 local ts = require("nvim-treesitter")
 
-local stable = ts.get_available(1)
-local unstable = ts.get_available(2)
-local available = {}
+-- Lazily install tree-sitter parsers when opening new filetypes
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function(args)
+    local ft = vim.bo[args.buf].filetype
+    local lang = vim.treesitter.language.get_lang(ft)
+    if not lang then
+      return
+    end
 
-for _, v in ipairs(stable) do
-  table.insert(available, v)
-end
+    if not vim.tbl_contains(ts.get_available(), lang) then
+      return
+    end
 
-for _, v in ipairs(unstable) do
-  table.insert(available, v)
-end
-
-local already_installed = ts.get_installed()
-local to_install = vim
-  .iter(available)
-  :filter(function(parser)
-    return not vim.tbl_contains(already_installed, parser)
-  end)
-  :totable()
-
-ts.install(to_install)
-ts.update()
+    ts.install(lang):await(function()
+      vim.treesitter.start(args.buf, lang)
+    end)
+  end,
+})
 
 require("nvim-ts-autotag").setup({
   opts = {
