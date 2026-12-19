@@ -29,18 +29,17 @@ input {
 output "eDP-1" {
     mode "1920x1080@60"
     position x=0 y=0
-    scale 1.0
-}
-
-output "LG Electronics LG ULTRAGEAR 104NTAB97464" {
-    mode "3440x1440"
-    // position x=1920 y=0
-    scale 1.0
 }
 
 layout {
-    gaps 0
+    gaps 4
     center-focused-column "on-overflow"
+    always-center-single-column
+
+    shadow {
+        on
+    }
+
 
     preset-column-widths {
         proportion 0.33333
@@ -62,11 +61,10 @@ layout {
     }
 }
 
-spawn-at-startup "firefox"
 spawn-at-startup "gammastep"
 spawn-at-startup "sh" "-c" "swayidle -w timeout 300 'swaylock -f -c 000000' timeout 600 'niri msg action power-off-monitors' before-sleep 'swaylock -f -c 000000'"
 spawn-at-startup "dunst"
-spawn-at-startup "sh" "-c" "swaybg --path ~/.local/share/wallpapers/rain-green-girl.png"
+spawn-at-startup "sh" "-c" "swaybg -i ~/.local/share/wallpapers/rain-green-girl.png"
 
 hotkey-overlay {
     skip-at-startup
@@ -89,6 +87,10 @@ workspace "" {
 workspace "" {
 }
 
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
 
 // Open the Firefox picture-in-picture player as floating by default.
 window-rule {
@@ -124,11 +126,7 @@ window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
 
     block-out-from "screen-capture"
-}
-
-layer-rule {
-    match namespace="wallpaper"
-    place-within-backdrop true
+    open-on-workspace "󰈹"
 }
 
 binds {

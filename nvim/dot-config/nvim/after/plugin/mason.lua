@@ -10,9 +10,6 @@ require("mason-tool-installer").setup({
     -- dotnet
     "roslyn",
 
-    -- java
-    "jdtls",
-
     -- LaTeX
     "texlab",
 
