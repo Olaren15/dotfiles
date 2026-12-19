@@ -39,8 +39,14 @@ output "HDMI-A-1" {
 }
 
 layout {
-    gaps 0
+    gaps 4
     center-focused-column "on-overflow"
+    always-center-single-column
+
+    shadow {
+        on
+    }
+
 
     preset-column-widths {
         proportion 0.33333
@@ -91,6 +97,10 @@ workspace "" {
     open-on-output "HDMI-A-1"
 }
 
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
 
 // Open the Firefox picture-in-picture player as floating by default.
 window-rule {
