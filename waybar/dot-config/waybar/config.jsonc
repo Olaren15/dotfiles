@@ -9,6 +9,8 @@
     "modules-center": [],
     "modules-right": [
         "tray",
+        "network#wifi",
+        "network#wg_trusted",
         "battery",
         "clock"
     ],
@@ -17,6 +19,34 @@
     },
     "tray": {
         "spacing": 10
+    },
+    "network#wifi": {
+        "interface": "wlp*",
+        "family": "ipv4_6",
+        "format-wifi": "{icon}",
+        "format-icons": [
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+        "format-disabled": "󰤮",
+        "format-disconnected": "󰤫",
+        "format-linked": "󰤩",
+        "on-click": "foot -e nmtui",
+        "tooltip-format-wifi": "SSID: {essid}\nIP: {ipaddr}\nSignal: {signalStrength}% ({signaldBm} dBm)\nFreq: {frequency} GHz\nUp: {bandwidthUpBits}\nDown: {bandwidthDownBits}",
+        "interval": 5,
+        "align": 0.4
+    },
+    "network#wg_trusted": {
+        "interface": "wg_trusted",
+        "format-disconnected": "󰦞",
+        "format": "󰦝",
+        "tooltip-format": "Wireguard Connected\nIP: {ipaddr}\nUp: {bandwidthUpBits}\nDown: {bandwidthDownBits}",
+        "tooltip-format-disconnected": "Wireguard Disconnected",
+        "on-click": "nmcli -t -f NAME,TYPE connection show --active | grep -q '^wg_trusted:wireguard$' && nmcli connection down wg_trusted || nmcli connection up wg_trusted",
+        "interval": 5,
+        "align": 0.4
     },
     "battery": {
         "states": {

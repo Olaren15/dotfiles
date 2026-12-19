@@ -37,6 +37,18 @@ window#waybar {
   color: #3c3836;
 }
 
+#network {
+  padding: 0.2em 0.5em;
+}
+
+#network.wg_trusted.disconnected {
+  color: #fb4934;
+}
+
+#network.wg_trusted {
+  color: #98971a;
+}
+
 #clock {
   padding: 0.5em;
 }
