@@ -10,8 +10,8 @@ input {
     touchpad {
         tap
         natural-scroll
-        accel-profile "flat"
         scroll-method "two-finger"
+        click-method "clickfinger"
     }
 
     mouse {
